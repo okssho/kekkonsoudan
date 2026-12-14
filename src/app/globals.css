@@ -1,26 +1,112 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ivory: #fdfbf7;
+  --color-cream: #f7f3ec;
+  --color-ink: #3a332e;
+  --color-ink-soft: #6b625b;
+  --color-rose: #c87d7b;
+  --color-rose-deep: #b0605e;
+  --color-rose-pale: #f3e3e0;
+  --color-gold: #b89b6a;
+  --color-gold-pale: #ece2cf;
+  --color-line: #06c755;
+  --color-line-deep: #05a648;
+
+  --ease-elegant: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-noto-sans-jp), "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+  --font-mincho: var(--font-shippori), "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-en: var(--font-cormorant), "Times New Roman", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  letter-spacing: 0.04em;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-rose-pale);
+  color: var(--color-ink);
+}
+
+/* スクロールフェードイン */
+.fade-in {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 1.2s var(--ease-elegant),
+    transform 1.2s var(--ease-elegant);
+  will-change: opacity, transform;
+}
+.fade-in.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ヒーローの初期表示アニメーション */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-rise {
+  opacity: 0;
+  animation: hero-rise 1.4s var(--ease-elegant) forwards;
+}
+
+@keyframes slow-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.slow-zoom {
+  animation: slow-zoom 8s var(--ease-elegant) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .fade-in,
+  .hero-rise {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+  .slow-zoom {
+    animation: none;
+  }
+}
+
+@keyframes scroll-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+/* Cormorantの数字をライニング数字に揃え、価格やSTEP番号を読みやすく */
+.font-en {
+  font-variant-numeric: lining-nums;
 }
